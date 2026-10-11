@@ -11,19 +11,19 @@ authors = "Slexom"
 description = '''
 -
 '''
-logoFile = "icon.png"
+iconFile = "icon.png"
 
 [[dependencies.animal_feeding_trough]]
 modId = "minecraft"
 type = "required"
-versionRange = "[26.2,)"
+versionRange = "[26.3,)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.animal_feeding_trough]]
 modId = "neoforge"
 type = "required"
-versionRange = "[26.2.0.2-beta,)"
+versionRange = "[26.3.0.70-beta,)"
 ordering = "NONE"
 side = "BOTH"
 

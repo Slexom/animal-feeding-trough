@@ -34,7 +34,7 @@ public class FeedingTroughSensor extends Sensor<PathfinderMob> {
 		FeedingTroughBlockEntity closest = null;
 		double closestDistance = Double.MAX_VALUE;
 
-		for (BlockPos pos : BlockPos.withinManhattan(center, radius, radius, radius)) {
+		for (BlockPos pos : BlockPos.withinBoxByManhattanDistance(center, radius, radius, radius)) {
 			if (!pos.closerThan(center, radius)) {
 				continue;
 			}

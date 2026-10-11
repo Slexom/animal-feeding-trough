@@ -19,7 +19,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "animal_feeding_trough:feeding_trough"
+        "recipes": "animal_feeding_trough:feeding_trough"
       }
     }
   },
