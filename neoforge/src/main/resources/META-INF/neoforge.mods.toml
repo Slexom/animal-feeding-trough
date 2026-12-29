@@ -16,14 +16,14 @@ iconFile = "icon.png"
 [[dependencies.animal_feeding_trough]]
 modId = "minecraft"
 type = "required"
-versionRange = "[26.3,)"
+versionRange = "[26.4,)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.animal_feeding_trough]]
 modId = "neoforge"
 type = "required"
-versionRange = "[26.3.0.70-beta,)"
+versionRange = "[26.4.0.4-beta,)"
 ordering = "NONE"
 side = "BOTH"
 

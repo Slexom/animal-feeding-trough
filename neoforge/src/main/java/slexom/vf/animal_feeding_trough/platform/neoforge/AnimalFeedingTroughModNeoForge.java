@@ -1,5 +1,6 @@
 package slexom.vf.animal_feeding_trough.platform.neoforge;
 
+import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.ItemTags;
@@ -12,8 +13,8 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
@@ -21,11 +22,13 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.neoforged.neoforge.client.registries.DependentDeferredRegister;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.transfer.item.VanillaContainerWrapper;
 import slexom.animal_feeding_trough.platform.common.AnimalFeedingTroughMod;
+import slexom.animal_feeding_trough.platform.common.client.gui.screens.inventory.FeedingTroughScreen;
 import slexom.animal_feeding_trough.platform.common.world.entity.ai.sensing.FeedingTroughSensor;
 import slexom.animal_feeding_trough.platform.common.world.inventory.FeedingTroughMenu;
 import slexom.animal_feeding_trough.platform.common.world.level.block.FeedingTroughBlock;
@@ -53,6 +56,9 @@ public class AnimalFeedingTroughModNeoForge {
 
 	private static final DeferredRegister<SensorType<?>> SENSORS =
 			DeferredRegister.create(Registries.SENSOR_TYPE, AnimalFeedingTroughMod.MOD_ID);
+
+	private static final DependentDeferredRegister.MenuScreen MENU_SCREENS =
+			DependentDeferredRegister.createMenuScreens(AnimalFeedingTroughMod.MOD_ID);
 
 	private static final DeferredHolder<SensorType<?>, SensorType<FeedingTroughSensor>> AXOLOTL_TEMPTATIONS =
 			SENSORS.register("axolotl_temptations",
@@ -91,7 +97,7 @@ public class AnimalFeedingTroughModNeoForge {
 									.mapColor(MapColor.WOOD)
 									.instrument(NoteBlockInstrument.BASS)
 									.strength(0.2f)
-									.sound(SoundType.WOOD)
+									.sound(BlockSoundSets.WOOD)
 									.ignitedByLava()
 									.noOcclusion()
 					)
@@ -114,6 +120,11 @@ public class AnimalFeedingTroughModNeoForge {
 	private static final DeferredHolder<MenuType<?>, MenuType<FeedingTroughMenu>> FEEDING_TROUGH_MENU =
 			MENUS.register("feeding_trough", () -> new MenuType<>(FeedingTroughMenu::new, FeatureFlags.VANILLA_SET));
 
+	private static final DeferredHolder<MenuScreens.ScreenConstructor<?, ?>, MenuScreens.ScreenConstructor<FeedingTroughMenu, FeedingTroughScreen>> FEEDING_TROUGH_SCREEN =
+			MENU_SCREENS.registerScreen(
+					AnimalFeedingTroughModNeoForge.FEEDING_TROUGH_MENU,
+					FeedingTroughScreen::new
+			);
 
 	public AnimalFeedingTroughModNeoForge(IEventBus modEventBus) {
 		BLOCKS.register(modEventBus);
@@ -122,6 +133,7 @@ public class AnimalFeedingTroughModNeoForge {
 		MENUS.register(modEventBus);
 		MEMORY_MODULES.register(modEventBus);
 		SENSORS.register(modEventBus);
+		MENU_SCREENS.register(modEventBus);
 
 		modEventBus.addListener(this::onBuildCreativeTab);
 		modEventBus.addListener(this::registerCapabilities);

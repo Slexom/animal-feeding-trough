@@ -20,8 +20,8 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
@@ -80,7 +80,7 @@ public class AnimalFeedingTroughModFabric implements ModInitializer {
 		ResourceKey<Block> blockKey = ResourceKey.create(Registries.BLOCK, ID);
 		ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, ID);
 
-		FeedingTroughBlock block = new FeedingTroughBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).strength(0.2f).sound(SoundType.WOOD).ignitedByLava().noOcclusion().setId(blockKey));
+		FeedingTroughBlock block = new FeedingTroughBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).strength(0.2f).sound(BlockSoundSets.WOOD).ignitedByLava().noOcclusion().setId(blockKey));
 		Registry.register(BuiltInRegistries.BLOCK, ID, block);
 		AnimalFeedingTroughMod.FEEDING_TROUGH_BLOCK = () -> block;
 
